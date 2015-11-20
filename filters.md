@@ -24,15 +24,15 @@ class Factory extends BaseFactory
 
 ### Javascript
 
-* `Uglifyjs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will only be applied when debug < 2.On windows, be sure to set the path to the js file inside node_modules/bin as you will have issues using the shell script or cmd file.
+* `Uglifyjs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will only be applied when debug is off. On windows, be sure to set the path to the js file inside node_modules/bin as you will have issues using the shell script or cmd file.
 * `ClosureJs` A [Google Closure Compiler](https://developers.google.com/closure/compiler/) adapter for compressing Javascript. This filter assumes you have Java installed on your system and that it's accessible 
 via the PATH. You must also save the `compiler.jar` file in the `vendors/closure` directory.
-* `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiJs will only be applied when debug < 2.
+* `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiJs will only be applied when debug is off.
 
 * `Sprockets` Provides a pre processing step that inlines dependencies using special comments.  Comments of `//= require <file>` or `//= require "file"` are replaced with the contents of the required file.  Includes done with `""` imply that the file is in the same directory as the current file, whereas files included with `<>` imply that Mini-Asset should search all the defined javascript paths for the file.
 * `CoffeeScript` Integrates with `coffee-script` allowing you to easily write code in coffeescript.  Requires both nodejs and coffee-script to be installed on your system.
 
-* `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path. Like all output filters, JsMin will only be applied when debug < 2. **JsMinFilter is deprecated and should not be used, as JSMin is unmaintained. Use UglifyJs instead.**
+* `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path. Like all output filters, JsMin will only be applied when debug is off. **JsMinFilter is deprecated and should not be used, as JSMin is unmaintained. Use UglifyJs instead.**
 
 ### CSS
 
