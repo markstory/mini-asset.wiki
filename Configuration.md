@@ -6,9 +6,10 @@ A sample ini file would look like:
 
 ```ini
 [general]
-; Define the absolute path that the build timestamp, and temporary assets should be stored.
-; Temporary assets are created during development mode, and the timestamp file is created
+; Define the absolute path that the build timestamp created
 ; during production builds and is required for timestamped assets to work.
+; This option can be used to store the timestamp file in a non-temp directory
+; which is useful when deploying an application as a packaged artifact.
 ; If undefined, this will default to `sys_get_temp_dir()`
 timestampPath = path/for/timestampfile
 
