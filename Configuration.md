@@ -5,7 +5,7 @@ The ini file is broken into a number of sections that allow you to define genera
 A sample ini file would look like:
 
 ```ini
-[General]
+[general]
 ; Define the absolute path that the build timestamp, and temporary assets should be stored.
 ; Temporary assets are created during development mode, and the timestamp file is created
 ; during production builds and is required for timestamped assets to work.
