@@ -5,6 +5,13 @@ The ini file is broken into a number of sections that allow you to define genera
 A sample ini file would look like:
 
 ```ini
+[General]
+; Define the absolute path that the build timestamp, and temporary assets should be stored.
+; Temporary assets are created during development mode, and the timestamp file is created
+; during production builds and is required for timestamped assets to work.
+; If undefined, this will default to `sys_get_temp_dir()`
+timestampPath = path/for/timestampfile
+
 ; Define an extension type.
 ; build targets are prefixed with this value
 ; are connected when the ini file is parsed.
