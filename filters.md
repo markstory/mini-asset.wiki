@@ -24,23 +24,41 @@ class Factory extends BaseFactory
 
 ### Javascript
 
-* `Uglifyjs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will only be applied when debug is off. On windows, be sure to set the path to the js file inside node_modules/bin as you will have issues using the shell script or cmd file.
-* `ClosureJs` A [Google Closure Compiler](https://developers.google.com/closure/compiler/) adapter for compressing Javascript. This filter assumes you have Java installed on your system and that it's accessible 
-via the PATH. You must also save the `compiler.jar` file in the `vendors/closure` directory.
-* `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiJs will only be applied when debug is off.
-
-* `Sprockets` Provides a pre processing step that inlines dependencies using special comments.  Comments of `//= require <file>` or `//= require "file"` are replaced with the contents of the required file.  Includes done with `""` imply that the file is in the same directory as the current file, whereas files included with `<>` imply that Mini-Asset should search all the defined javascript paths for the file.
+* `ClosureJs` A [Google Closure Compiler](https://developers.google.com/closure/compiler/) adapter for compressing Javascript. This filter assumes you have Java installed on your system and that it's accessible
 * `CoffeeScript` Integrates with `coffee-script` allowing you to easily write code in coffeescript.  Requires both nodejs and coffee-script to be installed on your system.
+via the PATH. You must also save the `compiler.jar` file in the `vendors/closure` directory.
+* `Hogan` Provides precompilation for mustache templates with `hogan.js`. Compiled templates will be inserted into the `window.JST` global. The keyname of the template will be the pathname without the extension and directory separators replaced with `-`.
+* `JShrink` Allows you to minify Javascript files through JShrink. JShrink can be downloaded at https://github.com/tedivm/JShrink.
+* `JSqueeze` Minify Javascript with https://github.com/tchwork/jsqueeze.
+* `Sprockets` Provides a pre processing step that inlines dependencies using special comments.  Comments of `//= require <file>` or `//= require "file"` are replaced with the contents of the required file.  Includes done with `""` imply that the file is in the same directory as the current file, whereas files included with `<>` imply that Mini-Asset should search all the defined javascript paths for the file.
+* `Typescript` Runs input files through `tsc` capturing the generated Javascript code.
+* `Uglifyjs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will only be applied when debug is off. On windows, be sure to set the path to the js file inside node_modules/bin as you will have issues using the shell script or cmd file.
 
+
+#### Deprecated Filters
+
+* `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiJs will only be applied when debug is off.
 * `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path. Like all output filters, JsMin will only be applied when debug is off. **JsMinFilter is deprecated and should not be used, as JSMin is unmaintained. Use UglifyJs instead.**
 
 ### CSS
 
+* `CssCompressor` Minify CSS with `node-css-compressor`.
+* `ImportInline` Will inline `@import()` statements in CSS files.
+* `LessCss` connects with [LessCSS](http://lesscss.org/), allowing you to write css with LESS.  Requires nodejs and less to be installed on your system.
+* `LessDotPHP` Pre-process LESS files with `oyejorge/less.php`.
+* `Minify` Allows you to filter CSS/JS files through `matthiasmullie/minify`.
+* `ScssFilter` connects with [Sass](http://sass-lang.com/), allowing you to use sass, and scss in your CSS files.  Requires Ruby and the sass gem to be installed.
+* `ScssPHP` SCSS pre-processor written in PHP. Requires `scssphp/scssphp` to be installed.
+* `SimpleCssMin` Very basic CSS minifier implemented by `mini-asset`.
+* `TimestampImage` Adds querystring parameters to background images in CSS based on the image timestamp.
+
+
+
+#### Deprecated CSS Filters
+
 * `CssMinFilter` connects with [CssMin](http://code.google.com/p/cssmin).  The CSSMin library should be placed in `vendors/cssmin/CssMin.php` by default.  You can configure this using the `path` option.  Like all output filters, CSSMin will only be applied when debug < 2.
 * `YuiCss` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiCSS will only be applied when debug < 2.
-* `LessCss` connects with [LessCSS](http://lesscss.org/), allowing you to write css with LESS.  Requires nodejs and less to be installed on your system.
 * `LessPHP` connects with [LessPHP](http://leafo.net/lessphp), allowing you to write css with LESS without having to install nodejs. LessPHP should be installed as a submodule `git submodule add https://github.com/leafo/lessphp.git app/Vendor/lessphp`.
-* `ScssFilter` connects with [Sass](http://sass-lang.com/), allowing you to use sass, and scss in your CSS files.  Requires Ruby and the sass gem to be installed.
 
 ## Filter API
 
@@ -84,30 +102,13 @@ Would include the first `my_library.js` file found on any of the paths.
 
 **Note** The `provides` directive supported by sprockets is not implemented by Mini Asset.
 
+---
+
 ### ImportInline
 
 ImportInline inlines CSS import statements.  Statements like `@import('reset.css');` will be replaced by the contents of the named file.  Paths are relative to the current file.
 
-### JsMinFilter
-
-No options.
-
-
-### CssMinFilter
-
-No options.
-
-
-### YuiCss
-
-Options:
-
-* `path` - Either the absolute path to YUICompressor, or the relative path to YUICompressor.
-### YuiJs
-
-Options:
-
-* `path` - Either the absolute path to YUICompressor, or the relative path to YUICompressor.
+---
 
 ### LessCss
 
@@ -117,12 +118,16 @@ Options:
 * `node` The path to your nodejs executable. Defaults to `/usr/local/bin/node`
 * `node_path` The path where you installed LessCSS with npm. Defaults to `/usr/local/lib/node_modules`
 
+---
+
 ### LessPHP
 
 Options:
 
 * `ext` The name of the extensions that should be treated as less files.  Defaults to `.less`
 * `path` The path where you installed LessPHP. Defaults to `lessphp/lessc.inc.php`
+
+---
 
 ### CoffeeScript
 
@@ -133,12 +138,16 @@ Options:
 * `coffee` The path to your coffeescript executable. Defaults to `/usr/local/bin/coffee`
 * `node_path` The path where you installed CoffeeScript with npm. Defaults to `/usr/local/lib/node_modules`
 
+---
+
 ### ScssFilter
 
 Options:
 
 * `sass` The path to the sass executable.  Defaults to `/usr/bin/sass`.
 * `ext` The extension of files to run through sass.  Defaults to `.scss`.
+
+---
 
 ### Uglifyjs
 
