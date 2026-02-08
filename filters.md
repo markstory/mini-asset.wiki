@@ -38,7 +38,7 @@ via the PATH. You must also save the `compiler.jar` file in the `vendors/closure
 
 * `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiJs will only be applied when debug is off.
 * `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path. Like all output filters, JsMin will only be applied when debug is off. **JsMinFilter is deprecated and should not be used, as JSMin is unmaintained. Use UglifyJs instead.**
-* `JSqueeze` Minify Javascript with https://github.com/tchwork/jsqueeze. **jsqueeze is deprecated, as the jsqueeze project is archived. Use UglifyJs instead.**
+* `JSqueeze` Minify Javascript with [jsqueeze](https://github.com/tchwork/jsqueeze). **jsqueeze is deprecated, as the jsqueeze project is archived. Use UglifyJs instead.**
 
 
 ### CSS
