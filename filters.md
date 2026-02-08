@@ -28,8 +28,7 @@ class Factory extends BaseFactory
 * `CoffeeScript` Integrates with `coffee-script` allowing you to easily write code in coffeescript.  Requires both nodejs and coffee-script to be installed on your system.
 via the PATH. You must also save the `compiler.jar` file in the `vendors/closure` directory.
 * `Hogan` Provides precompilation for mustache templates with `hogan.js`. Compiled templates will be inserted into the `window.JST` global. The keyname of the template will be the pathname without the extension and directory separators replaced with `-`.
-* `JShrink` Allows you to minify Javascript files through JShrink. JShrink can be downloaded at https://github.com/tedivm/JShrink.
-* `JSqueeze` Minify Javascript with https://github.com/tchwork/jsqueeze.
+* `JShrink` Allows you to minify Javascript files through JShrink. JShrink can be downloaded at https://github.com/tedious/JShrink.
 * `Sprockets` Provides a pre processing step that inlines dependencies using special comments.  Comments of `//= require <file>` or `//= require "file"` are replaced with the contents of the required file.  Includes done with `""` imply that the file is in the same directory as the current file, whereas files included with `<>` imply that Mini-Asset should search all the defined javascript paths for the file.
 * `Typescript` Runs input files through `tsc` capturing the generated Javascript code.
 * `Uglifyjs` Uses `uglify-js` to minify javascript.  Requires nodejs and uglify-js to be installed on your system. Like all output filters, UglifyJs will only be applied when debug is off. On windows, be sure to set the path to the js file inside node_modules/bin as you will have issues using the shell script or cmd file.
@@ -39,6 +38,8 @@ via the PATH. You must also save the `compiler.jar` file in the `vendors/closure
 
 * `YuiJs` connects with YUI compressor.  The jar file for yuicompressor, should be in `vendors/yuicompressor/yuicompressor.jar` by default.  You can use the `path` option to define a different path. Like all output filters, YuiJs will only be applied when debug is off.
 * `JsMinFilter` connects with the [JSMin](http://github.com/rgrove/jsmin-php). You should put JSMin in `vendors/jsmin/jsmin.php` by default.  You can use the `path` config option to choose an alternate path. Like all output filters, JsMin will only be applied when debug is off. **JsMinFilter is deprecated and should not be used, as JSMin is unmaintained. Use UglifyJs instead.**
+* `JSqueeze` Minify Javascript with https://github.com/tchwork/jsqueeze. **jsqueeze is deprecated, as the jsqueeze project is archived. Use UglifyJs instead.**
+
 
 ### CSS
 
